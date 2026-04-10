@@ -1,40 +1,9 @@
-:root {
-    --primary: #6366f1;
-    --primary-dark: #4f46e5;
-    --success: #10b981;
-    --danger: #ef4444;
-    --gray-50: #f9fafb;
-    --gray-100: #f3f4f6;
-    --gray-200: #e5e7eb;
-    --gray-300: #d1d5db;
-    --gray-500: #6b7280;
-    --gray-700: #374151;
-    --gray-900: #111827;
-    --white: #ffffff;
-    --radius: 12px;
-    --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
-}
-
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-body {
-    font-family: 'Inter', -apple-system, sans-serif;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    min-height: 100vh;
-    color: var(--gray-700);
-}
-
 .container {
     max-width: 1200px;
     margin: 0 auto;
     padding: 24px;
 }
 
-/* 导航 */
 .navbar {
     background: rgba(255, 255, 255, 0.95);
     backdrop-filter: blur(10px);
@@ -69,7 +38,6 @@ body {
     color: var(--primary);
 }
 
-/* 英雄区 */
 .hero {
     text-align: center;
     padding: 60px 24px;
@@ -112,7 +80,6 @@ body {
     color: var(--gray-500);
 }
 
-/* 商品卡片 */
 .products-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -198,7 +165,6 @@ body {
     box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
 }
 
-/* 弹窗 */
 .modal {
     display: none;
     position: fixed;
@@ -290,7 +256,6 @@ body {
     font-size: 1rem;
 }
 
-/* 支付结果 */
 .result-success {
     text-align: center;
     padding: 24px;
@@ -329,7 +294,6 @@ body {
     font-size: 0.875rem;
 }
 
-/* 订单查询 */
 .order-result {
     margin-top: 24px;
 }
@@ -351,7 +315,6 @@ body {
     border-bottom: none;
 }
 
-/* Toast */
 .toast-container {
     position: fixed;
     top: 24px;
@@ -391,7 +354,6 @@ body {
     }
 }
 
-/* 页脚 */
 .footer {
     background: rgba(255, 255, 255, 0.9);
     border-radius: var(--radius);
