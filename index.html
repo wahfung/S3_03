@@ -16,6 +16,10 @@
             <div class="logo">🔑 CardKey</div>
             <div class="nav-links">
                 <a href="#" onclick="showOrderQuery()">订单查询</a>
+                <a href="#" class="cart-link" onclick="openCartModal()">
+                    购物车
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </a>
             </div>
         </nav>
 
@@ -48,7 +52,7 @@
         </footer>
     </div>
 
-    <!-- 购买弹窗 -->
+    <!-- 单商品购买弹窗 -->
     <div class="modal" id="buyModal">
         <div class="modal-content">
             <div class="modal-header">
@@ -59,7 +63,7 @@
                 <div class="product-info" id="modalProductInfo"></div>
                 <div class="form-group">
                     <label class="form-label">邮箱地址</label>
-                    <input type="email" class="form-input" id="buyerEmail" placeholder="用于接收卡密">
+                    <input type="email" class="form-input" id="buyerEmailSingle" placeholder="用于接收卡密">
                 </div>
                 <div class="form-group">
                     <label class="form-label">购买数量</label>
@@ -67,7 +71,7 @@
                 </div>
                 <div class="form-group">
                     <label class="form-label">支付方式</label>
-                    <select class="form-select" id="payMethod">
+                    <select class="form-select" id="payMethodSingle">
                         <option value="alipay">支付宝</option>
                         <option value="wechat">微信支付</option>
                     </select>
@@ -78,6 +82,56 @@
                 <button class="btn" onclick="submitOrder()">立即支付</button>
             </div>
             <div id="payResult" style="display:none;"></div>
+        </div>
+    </div>
+
+    <!-- 购物车弹窗 -->
+    <div class="modal" id="cartModal">
+        <div class="modal-content modal-content-large">
+            <div class="modal-header">
+                <h3 class="modal-title">购物车</h3>
+                <button class="modal-close" onclick="closeModal('cartModal')">&times;</button>
+            </div>
+            <div class="cart-content">
+                <div class="cart-items" id="cartItems"></div>
+                <div class="cart-footer">
+                    <div class="cart-total">
+                        <span>合计:</span>
+                        <span class="cart-total-price">¥<span id="cartTotal">0.00</span></span>
+                    </div>
+                    <button class="btn btn-checkout" onclick="checkoutFromCart()">去结算</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 购物车结算弹窗 -->
+    <div class="modal" id="checkoutModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">订单结算</h3>
+                <button class="modal-close" onclick="closeModal('checkoutModal')">&times;</button>
+            </div>
+            <div id="checkoutForm">
+                <div class="checkout-items" id="checkoutItems"></div>
+                <div class="checkout-total">
+                    <span>应付总额:</span>
+                    <span class="checkout-total-price">¥<span id="checkoutTotal">0.00</span></span>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">邮箱地址</label>
+                    <input type="email" class="form-input" id="buyerEmail" placeholder="用于接收卡密">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">支付方式</label>
+                    <select class="form-select" id="payMethod">
+                        <option value="alipay">支付宝</option>
+                        <option value="wechat">微信支付</option>
+                    </select>
+                </div>
+                <button class="btn" onclick="submitCartOrder()">立即支付</button>
+            </div>
+            <div id="checkoutResult" style="display:none;"></div>
         </div>
     </div>
 
