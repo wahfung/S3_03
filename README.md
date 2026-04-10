@@ -1,34 +1,73 @@
-# 数字卡密发卡网 - CardKey
+# React + TypeScript + Vite
 
-## 项目简介
-纯前端数字卡密自动发卡平台，支持商品展示、在线购买、卡密自动生成与订单查询。
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
-## 技术栈
-- HTML5 + CSS3 + JavaScript
-- 纯前端实现，无需后端服务
+Currently, two official plugins are available:
 
-## 功能特性
-- 📦 商品展示（游戏点卡、会员充值、软件激活等）
-- 🛒 在线购买流程
-- 🔑 卡密自动生成
-- 🔍 订单查询
-- 📱 响应式设计
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-## 使用方法
-直接用浏览器打开 `index.html` 即可运行。
+## React Compiler
 
-## 测试账号
-无需登录，可直接购买测试。
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-预置订单号用于查询测试：`ORD20240209001`
+## Expanding the ESLint configuration
 
-## 文件结构
+If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+
+```js
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
+
+      // Remove tseslint.configs.recommended and replace with this
+      tseslint.configs.recommendedTypeChecked,
+      // Alternatively, use this for stricter rules
+      tseslint.configs.strictTypeChecked,
+      // Optionally, add this for stylistic rules
+      tseslint.configs.stylisticTypeChecked,
+
+      // Other configs...
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
 ```
-2740/
-├── index.html      # 主页面结构
-├── style.css       # 样式文件
-├── script.js       # 交互逻辑与模拟数据
-├── README.md       # 项目说明
-├── 自测文档.md      # 自测说明
-└── 思考轨迹.md      # 开发思考记录
+
+You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+
+```js
+// eslint.config.js
+import reactX from 'eslint-plugin-react-x'
+import reactDom from 'eslint-plugin-react-dom'
+
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
+      // Enable lint rules for React
+      reactX.configs['recommended-typescript'],
+      // Enable lint rules for React DOM
+      reactDom.configs.recommended,
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
 ```
